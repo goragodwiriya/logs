@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="th">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>PHP Log Monitor</title>
+  <link rel="stylesheet" href="admin.css">
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      padding: 0;
+      margin: 0;
+    }
+
+    #log {
+      white-space: pre-wrap;
+      background: #111;
+      color: #eee;
+      padding: 12px;
+      border-radius: 6px;
+      overflow: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .controls {
+      margin-bottom: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .wrapper {
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+      padding: 16px;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="wrapper">
+    <div class="header">
+      <h1>PHP Log Monitor</h1>
+      <div class="controls">
+        <label>File: <input id="file" type="text" value="/var/log/apache2/error.log"></label>
+        <label>Lines: <input id="lines" type="number" value="200" min="1" max="1000" style="width:100px"></label>
+        <label>Search: <input id="search" type="text" placeholder="ค้นหา..." style="width:200px"></label>
+        <button id="btnClearSearch">Clear Search</button>
+        <button id="btnTail">Tail</button>
+        <button id="btnStart">Start Stream</button>
+        <button id="btnStop" disabled>Stop Stream</button>
+        <button id="btnClear">Clear</button>
+      </div>
+    </div>
+
+    <div id="log">Loading...</div>
+  </div>
+
+  <script src="logs.js"></script>
+</body>
+
+</html>
